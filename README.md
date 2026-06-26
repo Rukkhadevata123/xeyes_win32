@@ -2,7 +2,7 @@
 
 A small, modular Win32 desktop-pet experiment inspired by `xeyes`.
 
-[demo](./demo.png)
+![demo](./demo.png)
 
 - `src/main.c`
   Thin process entry point that only boots the app.
