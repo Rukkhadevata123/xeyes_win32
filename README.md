@@ -2,6 +2,8 @@
 
 A small, modular Win32 desktop-pet experiment inspired by `xeyes`.
 
+[demo](./demo.png)
+
 - `src/main.c`
   Thin process entry point that only boots the app.
 - `src/app.[ch]`
@@ -10,6 +12,12 @@ A small, modular Win32 desktop-pet experiment inspired by `xeyes`.
   Eye layout, coordinate transforms, and pupil positioning math.
 - `src/paint.[ch]`
   Double-buffered drawing and GDI rendering.
+
+## How to Build
+
+```cmd
+msbuild .\xeyes_win32.vcxproj /p:Configuration=Release /p:Platform=x64
+```
 
 ## Architecture Notes
 
