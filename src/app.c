@@ -10,7 +10,8 @@
 #define APP_TIMER_MS 16
 #define APP_MENU_EXIT 1001
 
-typedef struct AppState {
+typedef struct AppState
+{
     EyeScene scene;
 } AppState;
 
@@ -19,15 +20,17 @@ static const COLORREF k_transparent_color = RGB(255, 0, 255);
 static void enable_dpi_awareness(void)
 {
     HMODULE user32;
-    BOOL (WINAPI *set_process_dpi_aware)(void);
+    BOOL(WINAPI * set_process_dpi_aware)(void);
 
     user32 = LoadLibraryW(L"user32.dll");
-    if (!user32) {
+    if (!user32)
+    {
         return;
     }
 
-    set_process_dpi_aware = (BOOL (WINAPI *)(void))GetProcAddress(user32, "SetProcessDPIAware");
-    if (set_process_dpi_aware) {
+    set_process_dpi_aware = (BOOL(WINAPI *)(void))GetProcAddress(user32, "SetProcessDPIAware");
+    if (set_process_dpi_aware)
+    {
         set_process_dpi_aware();
     }
 
@@ -49,7 +52,8 @@ static void show_context_menu(HWND hwnd, int x, int y)
     UINT command;
 
     menu = CreatePopupMenu();
-    if (!menu) {
+    if (!menu)
+    {
         return;
     }
 
@@ -63,7 +67,8 @@ static void show_context_menu(HWND hwnd, int x, int y)
                              NULL);
     DestroyMenu(menu);
 
-    if (command == APP_MENU_EXIT) {
+    if (command == APP_MENU_EXIT)
+    {
         DestroyWindow(hwnd);
     }
 }
@@ -74,7 +79,8 @@ static LRESULT CALLBACK window_proc(HWND hwnd, UINT message, WPARAM wparam, LPAR
 
     state = (AppState *)GetWindowLongPtrW(hwnd, GWLP_USERDATA);
 
-    switch (message) {
+    switch (message)
+    {
     case WM_NCCREATE:
     {
         CREATESTRUCTW *create_struct;
@@ -89,7 +95,8 @@ static LRESULT CALLBACK window_proc(HWND hwnd, UINT message, WPARAM wparam, LPAR
         return 0;
 
     case WM_SIZE:
-        if (state) {
+        if (state)
+        {
             RECT client_rect;
             GetClientRect(hwnd, &client_rect);
             EyeScene_Resize(&state->scene,
@@ -101,14 +108,16 @@ static LRESULT CALLBACK window_proc(HWND hwnd, UINT message, WPARAM wparam, LPAR
         return 0;
 
     case WM_MOVE:
-        if (state) {
+        if (state)
+        {
             update_scene_from_cursor(hwnd, state);
         }
         InvalidateRect(hwnd, NULL, TRUE);
         return 0;
 
     case WM_TIMER:
-        if (wparam == APP_TIMER_ID && state) {
+        if (wparam == APP_TIMER_ID && state)
+        {
             update_scene_from_cursor(hwnd, state);
             InvalidateRect(hwnd, NULL, FALSE);
         }
@@ -118,7 +127,8 @@ static LRESULT CALLBACK window_proc(HWND hwnd, UINT message, WPARAM wparam, LPAR
         return 1;
 
     case WM_PAINT:
-        if (state) {
+        if (state)
+        {
             PAINTSTRUCT paint;
             RECT client_rect;
             HDC paint_dc;
@@ -146,7 +156,8 @@ static LRESULT CALLBACK window_proc(HWND hwnd, UINT message, WPARAM wparam, LPAR
     }
 
     case WM_KEYDOWN:
-        if (wparam == VK_ESCAPE) {
+        if (wparam == VK_ESCAPE)
+        {
             DestroyWindow(hwnd);
         }
         return 0;
@@ -214,19 +225,22 @@ int RunApp(HINSTANCE instance, int show_command)
     ZeroMemory(&state, sizeof(state));
     EyeScene_Init(&state.scene);
 
-    if (!register_window_class(instance)) {
+    if (!register_window_class(instance))
+    {
         return 1;
     }
 
     hwnd = create_main_window(instance, &state);
-    if (!hwnd) {
+    if (!hwnd)
+    {
         return 1;
     }
 
     ShowWindow(hwnd, show_command == 0 ? SW_SHOWNORMAL : show_command);
     UpdateWindow(hwnd);
 
-    while (GetMessageW(&message, NULL, 0, 0) > 0) {
+    while (GetMessageW(&message, NULL, 0, 0) > 0)
+    {
         TranslateMessage(&message);
         DispatchMessageW(&message);
     }

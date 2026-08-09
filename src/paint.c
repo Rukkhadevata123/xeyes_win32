@@ -45,7 +45,8 @@ static void draw_eyes(HDC dc, const EyeScene *scene)
     layout = EyeScene_GetLayout();
     eye_count = EyeScene_GetEyeCount();
 
-    for (i = 0; i < eye_count; ++i) {
+    for (i = 0; i < eye_count; ++i)
+    {
         draw_filled_ellipse(dc,
                             scene,
                             layout[i].x,

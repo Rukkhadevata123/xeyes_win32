@@ -10,9 +10,8 @@
 #define BALL_DIST (((EYE_DIAM - BALL_DIAM) / 2.0) - BALL_PAD)
 
 static const EyeLayout k_eye_layout[2] = {
-    { 0.0, 0.0 },
-    { 2.0, 0.0 }
-};
+    {0.0, 0.0},
+    {2.0, 0.0}};
 
 static int round_to_int(double value)
 {
@@ -59,11 +58,13 @@ static EyePoint compute_pupil(EyeLayout eye, EyePoint mouse)
     dy = mouse.y - eye.y;
     distance = sqrt((dx * dx) + (dy * dy));
 
-    if (distance <= 0.0001) {
+    if (distance <= 0.0001)
+    {
         return pupil;
     }
 
-    if (distance < BALL_DIST) {
+    if (distance < BALL_DIST)
+    {
         pupil.x = mouse.x;
         pupil.y = mouse.y;
         return pupil;
@@ -83,17 +84,22 @@ void EyeScene_Init(EyeScene *scene)
     scene->min_y = k_eye_layout[0].y;
     scene->max_y = k_eye_layout[0].y;
 
-    for (i = 1; i < 2; ++i) {
-        if (k_eye_layout[i].x < scene->min_x) {
+    for (i = 1; i < 2; ++i)
+    {
+        if (k_eye_layout[i].x < scene->min_x)
+        {
             scene->min_x = k_eye_layout[i].x;
         }
-        if (k_eye_layout[i].x > scene->max_x) {
+        if (k_eye_layout[i].x > scene->max_x)
+        {
             scene->max_x = k_eye_layout[i].x;
         }
-        if (k_eye_layout[i].y < scene->min_y) {
+        if (k_eye_layout[i].y < scene->min_y)
+        {
             scene->min_y = k_eye_layout[i].y;
         }
-        if (k_eye_layout[i].y > scene->max_y) {
+        if (k_eye_layout[i].y > scene->max_y)
+        {
             scene->max_y = k_eye_layout[i].y;
         }
     }

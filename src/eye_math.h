@@ -1,24 +1,28 @@
 #ifndef XEYES_EYE_MATH_H
 #define XEYES_EYE_MATH_H
 
-typedef struct EyeTransform {
+typedef struct EyeTransform
+{
     double mx;
     double bx;
     double my;
     double by;
 } EyeTransform;
 
-typedef struct EyePoint {
+typedef struct EyePoint
+{
     double x;
     double y;
 } EyePoint;
 
-typedef struct EyeLayout {
+typedef struct EyeLayout
+{
     double x;
     double y;
 } EyeLayout;
 
-typedef struct EyeScene {
+typedef struct EyeScene
+{
     EyeTransform transform;
     EyePoint mouse;
     EyePoint pupils[2];
